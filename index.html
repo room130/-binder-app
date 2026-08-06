@@ -764,7 +764,7 @@
  // Supabaseと連携
 const supabaseUrl = "https://llmqqoxlvshcwzorramh.supabase.co";
 const supabaseKey = "sb_publishable_TLVCviHM0SjEpqGcH3QTjA_UKRBBLtk";
-const supabase = window.supabase.createClient(
+const supabaseClient = window.supabase.createClient(
   supabaseUrl,
   supabaseKey
 );
@@ -873,7 +873,7 @@ const supabase = window.supabase.createClient(
     if(!syncPin) return;
     try{
       const ts = Date.now();
-      const { error } = await supabase.from(SYNC_TABLE).upsert({
+      const { error } = await supabaseClient.from(SYNC_TABLE).upsert({
         passcode: syncPin,
         data: state,
         updated_at: new Date(ts).toISOString()
@@ -890,7 +890,7 @@ const supabase = window.supabase.createClient(
   async function pullFromCloud(notify){
     if(!syncPin) return;
     try{
-      const { data, error } = await supabase
+      const { data, error } = await supabaseClient
         .from(SYNC_TABLE)
         .select("data, updated_at")
         .eq("passcode", syncPin)
